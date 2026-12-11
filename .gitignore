@@ -1,0 +1,12 @@
+# Only the website, check scripts and CLAUDE.md are versioned.
+# Briefs, client notes, backups, screenshots and reference images stay local (repo is public).
+/*
+!/web/
+!/nastroje/
+!/CLAUDE.md
+!/.gitignore
+!/.gitattributes
+
+/nastroje/node_modules/
+.env
+.env.*
