@@ -2,8 +2,8 @@
   'use strict';
 
   /* ===== Settings – fill in before launch ===== */
-  var FORMSPREE_ID = 'FORMSPREE_ID';   // e.g. 'xyzabcd' from formspree.io (also in the form action in index.html)
-  var GA4_ID = 'G-XXXXXXX';            // GA4 Measurement ID
+  // Formspree ID is set in the form action in index.html
+  var GTM_ID = 'GTM-5FPHPZ69'; // Google Tag Manager container (GA4 is set up inside it)
   var STORAGE_KEY = 'cookie-souhlas';
 
   // Enables JS-only styles (fade-in); kept here instead of inline <script> because of CSP
@@ -72,7 +72,6 @@
   if (/[?&]typ=firma\b/.test(window.location.search)) preselectCompany();
 
   if (form) {
-    if (FORMSPREE_ID !== 'FORMSPREE_ID') form.action = 'https://formspree.io/f/' + FORMSPREE_ID;
     var status = form.querySelector('.formular__stav');
     var button = form.querySelector('button[type="submit"]');
     var showStatus = function (text) {
@@ -101,7 +100,7 @@
     });
   }
 
-  /* ===== Cookie consent + GA4 (Consent Mode v2) + YouTube ===== */
+  /* ===== Cookie consent + GTM/GA4 (Consent Mode v2) + YouTube ===== */
   window.dataLayer = window.dataLayer || [];
   function gtag() { window.dataLayer.push(arguments); }
   gtag('consent', 'default', {
@@ -112,16 +111,16 @@
     wait_for_update: 500
   });
 
-  var gaLoaded = false;
-  function loadGA() {
-    if (gaLoaded || !/^G-[A-Z0-9]+$/.test(GA4_ID) || GA4_ID === 'G-XXXXXXX') return;
-    gaLoaded = true;
+  // The container is requested only after analytics consent
+  var gtmLoaded = false;
+  function loadGTM() {
+    if (gtmLoaded) return;
+    gtmLoaded = true;
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4_ID);
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + GTM_ID;
     document.head.appendChild(s);
-    gtag('js', new Date());
-    gtag('config', GA4_ID);
   }
 
   function readConsent() {
@@ -129,8 +128,8 @@
   }
   function applyConsent(c) {
     gtag('consent', 'update', { analytics_storage: c && c.analyticke ? 'granted' : 'denied' });
-    if (c && c.analyticke) loadGA();
-    if (c && c.videa) document.querySelectorAll('.video[data-youtube-id]').forEach(embedVideo);
+    if (c && c.analyticke) loadGTM();
+    document.querySelectorAll('.video[data-youtube-id]').forEach(c && c.videa ? embedVideo : removeVideo);
   }
   function saveConsent(analyticke, videa) {
     var c = { analyticke: !!analyticke, videa: !!videa, datum: new Date().toISOString() };
@@ -174,7 +173,9 @@
   }
   function closeBar() {
     bar.hidden = true;
-    if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus();
+    // a play button is hidden once its video loads, so move focus to the video instead
+    if (lastFocus && lastFocus.hidden) lastFocus = lastFocus.parentNode.querySelector('iframe');
+    if (lastFocus) lastFocus.focus();
     lastFocus = null;
   }
 
@@ -209,10 +210,18 @@
     iframe.src = 'https://www.youtube-nocookie.com/embed/' + id;
     iframe.title = box.getAttribute('data-titulek') || 'Video';
     iframe.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+    iframe.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube needs the referrer (error 153 without it)
     iframe.loading = 'lazy';
     box.appendChild(iframe);
     var play = box.querySelector('.video__spustit');
     if (play) play.hidden = true;
+  }
+  /* Consent withdrawn: unload the YouTube player and show the local poster again */
+  function removeVideo(box) {
+    var iframe = box.querySelector('iframe');
+    if (!iframe) return;
+    iframe.remove();
+    box.querySelector('.video__spustit').hidden = false;
   }
   document.querySelectorAll('.video[data-youtube-id] .video__spustit').forEach(function (btn) {
     btn.addEventListener('click', function () {
