@@ -548,10 +548,10 @@ a:hover { text-decoration-thickness: 3px; }
 .paticka { border-top: 1px solid var(--linka); padding: 56px 0 40px; font-size: 1rem; }
 .paticka__horni { display: grid; gap: 28px; }
 .paticka__nazev { font-family: var(--font-nadpis); font-size: 1.1875rem; }
-.paticka__kontakty { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
+.paticka__kontakty, .paticka__odkazy { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; }
 .paticka__kontakty a { display: inline-block; padding-block: 12px; }
 .paticka__udaje { color: var(--text-jemny); font-size: 1rem; margin-top: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--linka); }
-.paticka__spodni { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin-top: 12px; color: var(--text-jemny); font-size: 1rem; }
+.paticka__spodni { display: grid; gap: 4px; margin-top: 12px; color: var(--text-jemny); font-size: 1rem; }
 .paticka__spodni a, .odkaz-tlacitko { color: var(--text-jemny); display: inline-block; padding-block: 12px; }
 .odkaz-tlacitko { font: inherit; background: none; border: 0; padding-inline: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--zluta); text-underline-offset: .2em; }
 .odkaz-tlacitko:hover { text-decoration-thickness: 3px; }
@@ -562,17 +562,15 @@ a:hover { text-decoration-thickness: 3px; }
 
 /* Inline lists with short vertical separators */
 /* every item gets a separator; the one at the start of each row is clipped away */
-.paticka__kontakty, .paticka__spodni { align-items: center; margin-left: -29px; clip-path: inset(-8px -8px -8px 16px); }
-.paticka__kontakty li, .paticka__spodni > * { display: inline-flex; align-items: center; }
-.paticka__kontakty li::before, .paticka__spodni > *::before {
+.paticka__kontakty, .paticka__odkazy { align-items: center; margin-left: -29px; clip-path: inset(-8px -8px -8px 16px); }
+.paticka__kontakty li, .paticka__odkazy li { display: inline-flex; align-items: center; }
+.paticka__kontakty li::before, .paticka__odkazy li::before {
   content: ""; display: inline-block; width: 1px; height: 1.1em; background: var(--text-jemny); opacity: .45; margin-inline: 14px;
 }
-.paticka__spodni > span { padding-block: 12px; }
-.paticka__spodni > .paticka__autor { padding-block: 0; }
-/* desktop: author credit sits at the far right, without a separator */
+/* desktop: copyright left, links in the exact centre, author credit right */
 @media (min-width: 900px) {
-  .paticka__autor { margin-left: auto; }
-  .paticka__spodni > .paticka__autor::before { content: none; }
+  .paticka__spodni { grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 24px; }
+  .paticka__spodni > :last-child { justify-self: end; }
 }
 
 /* ---------- Cookie bar ---------- */
