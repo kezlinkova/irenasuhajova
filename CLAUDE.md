@@ -37,7 +37,7 @@ Vložené zadání může být starší než pozdější rozhodnutí. Když je v
   - Formulář odesílá přes Formspree (fetch, honeypot `_gotcha`). `?typ=firma` nebo `data-typ="firma"` předvybere firemní zájem.
   - Cookie lišta + Consent Mode v2: GTM se načte až po souhlasu, souhlas je uložený v localStorage pod klíčem `cookie-souhlas`.
   - Měření jde přes Google Tag Manager `GTM-5FPHPZ69` (`GTM_ID` nahoře v souboru), uvnitř je GA4 `G-MJS6J094VV`. Formspree ID (`xjyraezv`) je jen v `action` formuláře. Odvolání souhlasu videa zase odstraní.
-- CSS a JS se načítají s `?v=3` (zvýšeno 21. 12.). Před nasazením další větší změny číslo zvyš.
+- CSS a JS se načítají s `?v=4` (zvýšeno 21. 12., web je od tohoto dne spuštěný). Před nasazením další větší změny číslo zvyš.
 - Česká typografie: `&nbsp;` po jednopísmenných předložkách a spojkách, mezi číslem a jednotkou, před pomlčkou a v datech (`11.&nbsp;12.&nbsp;2026`). „e-mail“ dávej do `<span class="nezalomit">`.
 
 ## Technické požadavky (z Veroničiných instrukcí pro agenta)

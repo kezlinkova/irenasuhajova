@@ -568,6 +568,12 @@ a:hover { text-decoration-thickness: 3px; }
   content: ""; display: inline-block; width: 1px; height: 1.1em; background: var(--text-jemny); opacity: .45; margin-inline: 14px;
 }
 .paticka__spodni > span { padding-block: 12px; }
+.paticka__spodni > .paticka__autor { padding-block: 0; }
+/* desktop: author credit sits at the far right, without a separator */
+@media (min-width: 900px) {
+  .paticka__autor { margin-left: auto; }
+  .paticka__spodni > .paticka__autor::before { content: none; }
+}
 
 /* ---------- Cookie bar ---------- */
 .cookies {
