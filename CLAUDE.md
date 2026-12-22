@@ -60,7 +60,7 @@ Vložené zadání může být starší než pozdější rozhodnutí. Když je v
 
 `02-design-smer.md` je místy zastaralý (karty v části 5, pozadí Ceníku a Kontaktu, výška menu). Při rozporu platí tento soubor.
 - **Logo:**
-  - V menu i v Kontaktu je logo se jménem (`logo-jmeno-*.webp`). V menu má od 980 px 88 px v navigaci 96 px, na mobilu 72 px v navigaci 80 px. Patička je bez loga.
+  - V menu je od 22. 12. nové vodorovné logo (`logo-menu-400/800.webp`, zdroj `logo web 3.png`, záloha v `zalohy/2026-12-22-pred-logo-menu/`). V Kontaktu zůstává logo se jménem (`logo-jmeno-*.webp`). Výška loga v menu je pořád `--nav-vyska` − 8 px; původně měla od 980 px 88 px v navigaci 96 px, na mobilu 72 px v navigaci 80 px. Patička je bez loga.
   - Odkazy v menu mají 1.125rem.
   - Zdroje jsou `obrazky/logo 2.svg` a `Logo 1.svg` (uvnitř PNG na bílé, bílá je převedená na průhlednost).
 - **Barvy:** `--zelena-svetla` (#E4F3E6) se používá jen pro CTA box „Patříte mezi lidi…“ a pozadí sekcí Ceník a Firmy. `--slunce` má jen sekce Jak koučuji a karta formuláře.
